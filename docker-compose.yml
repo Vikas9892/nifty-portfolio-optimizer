@@ -6,8 +6,8 @@ services:
   # ── Backend (FastAPI) ───────────────────────────────────────────────────────
   backend:
     build:
-      context: .
-      dockerfile: backend/Dockerfile
+      context: ./backend
+      dockerfile: Dockerfile
     ports:
       - "8000:8000"
     volumes:
@@ -37,8 +37,8 @@ services:
   # ── RQ Worker (Phase 8 — async portfolio optimization) ──────────────────────
   worker:
     build:
-      context: .
-      dockerfile: backend/Dockerfile
+      context: ./backend
+      dockerfile: Dockerfile
     # rq worker listens on the "optimize" queue; --with-scheduler handles APScheduler
     command: ["python", "-m", "rq", "worker", "optimize", "--url", "redis://redis:6379/0"]
     volumes:
