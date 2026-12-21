@@ -36,7 +36,7 @@ rq>=1.16
 apscheduler>=3.10
 
 # Retry & resilience — Phase 8
-tenacity>=8.2
+tenacity>=9.2.1
 
 # Observability — Phase 8
 prometheus-fastapi-instrumentator>=6.1
