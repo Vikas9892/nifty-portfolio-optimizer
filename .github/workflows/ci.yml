@@ -174,12 +174,19 @@ jobs:
       - name: Build backend image (no push)
         uses: docker/build-push-action@v5
         with:
-          context: .
+          context: ./backend
           file: backend/Dockerfile
           push: false
+          load: true
           tags: nifty-backend:ci
           cache-from: type=gha
           cache-to:   type=gha,mode=max
+
+      - name: Start backend image and check /health
+        run: |
+          docker run -d --name api -p 8000:8000 -e JWT_SECRET_KEY=ci-image-check nifty-backend:ci
+          curl --fail --retry 30 --retry-delay 2 --retry-all-errors http://localhost:8000/health \
+            || { docker logs api; exit 1; }
 
       - name: Build frontend image (no push)
         uses: docker/build-push-action@v5
