@@ -167,8 +167,3 @@ For the smoke-test job, set the repo **variable** `BACKEND_URL` to
   no code change needed.
 
 ---
-
-## Rolling back to Railway
-
-`railway.toml` is still in the repo and unchanged. If you ever restore the
-subscription, `railway up --service backend` works exactly as before.
