@@ -2,9 +2,8 @@
 
 > Mean-variance portfolio optimization for the **Nifty 50** universe — production-grade, full-stack, deployed.
 
-[![CI](https://img.shields.io/badge/CI-passing-brightgreen)](https://github.com/Vikas9892/nifty-portfolio-optimizer/actions/workflows/ci.yml)
-[![CD](https://img.shields.io/badge/CD-passing-brightgreen)](https://github.com/Vikas9892/nifty-portfolio-optimizer/actions/workflows/deploy.yml)
-[![Coverage](https://img.shields.io/badge/coverage-81.7%25-brightgreen)](docs/benchmarks.md)
+[![CI](https://github.com/Vikas9892/nifty-portfolio-optimizer/actions/workflows/ci.yml/badge.svg)](https://github.com/Vikas9892/nifty-portfolio-optimizer/actions/workflows/ci.yml)
+[![CD](https://github.com/Vikas9892/nifty-portfolio-optimizer/actions/workflows/deploy.yml/badge.svg)](https://github.com/Vikas9892/nifty-portfolio-optimizer/actions/workflows/deploy.yml)
 [![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)](backend/Dockerfile)
 [![Node](https://img.shields.io/badge/node-20-blue)](frontend/package.json)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -154,6 +153,25 @@ Open **http://localhost:3000** — register an account and optimize your first p
 
 ---
 
+## Environment Variables
+
+| Name | Purpose | Default |
+|---|---|---|
+| `ENVIRONMENT` | `development`, `test` or `production` | `development` |
+| `JWT_SECRET_KEY` | Signs tokens. Production refuses placeholder values | placeholder |
+| `DATABASE_URL` | SQLite or PostgreSQL connection string | `sqlite:///data/portfolio.db` |
+| `REDIS_URL` | Cache and job queue (optional) | empty |
+| `CORS_ORIGINS` | Allowed frontend origins | localhost |
+| `SCHEDULER_ENABLED` | Daily market data refresh | `true` |
+| `LOG_FORMAT` | `text` or `json` | `text` |
+| `VITE_API_URL` | API address, read at frontend build time | see `frontend/.env.example` |
+
+All settings are in `backend/app/core/config.py`.
+
+The Streamlit app (`app.py`, `src/`, root `config.py`) is the original version, kept for reference.
+
+---
+
 ## Folder Structure
 
 ```
@@ -187,18 +205,17 @@ nifty-portfolio-optimizer/
 │   ├── evolution.md            # v1 script → v10 distributed system
 │   ├── production_checklist.md # 50-point deploy gate
 │   └── decisions/              # Individual ADR files
-├── tests/                  # pytest (163 tests, 81.7% coverage)
+├── tests/                  # pytest suite
 ├── scripts/
 │   ├── benchmark.py        # Latency benchmarks (run: python scripts/benchmark.py)
 │   ├── chaos_test.sh       # Smoke + fault injection tests
-│   └── entrypoint.sh       # Docker entrypoint (waits for DB)
+│   └── entrypoint.sh       # Docker entrypoint
 ├── alertmanager/           # Prometheus alert rules + routing
 ├── grafana/                # Dashboard JSON provisioning
 ├── nginx/                  # nginx.conf
 ├── docker-compose.yml      # Full local stack (9 services)
 ├── docker-compose.prod.yml # Production overrides
 ├── render.yaml             # Render backend deployment config (active)
-├── railway.toml            # Railway config (legacy — kept for rollback)
 └── vercel.json             # Vercel frontend deployment config
 ```
 
