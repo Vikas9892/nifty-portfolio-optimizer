@@ -7,7 +7,7 @@ updates:
       interval: weekly
       day: monday
     labels: [dependencies, python]
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
 
   # Node frontend
   - package-ecosystem: npm
@@ -16,7 +16,7 @@ updates:
       interval: weekly
       day: monday
     labels: [dependencies, javascript]
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
 
   # GitHub Actions
   - package-ecosystem: github-actions
@@ -24,3 +24,4 @@ updates:
     schedule:
       interval: monthly
     labels: [dependencies, ci]
+    open-pull-requests-limit: 0
