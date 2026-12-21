@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from pydantic import field_validator
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -21,6 +21,19 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 15
     refresh_token_expire_days: int = 7
+
+    @model_validator(mode="after")
+    def require_real_secret_in_production(self) -> Settings:
+        placeholders = {
+            "",
+            "change-me-generate-a-real-secret-before-deploying",
+            "REPLACE_WITH_GENERATED_SECRET",
+            "dev-secret-please-change-in-production",
+            "dev-secret-change-in-production",
+        }
+        if self.environment == "production" and self.jwt_secret_key in placeholders:
+            raise ValueError("JWT_SECRET_KEY must be set to a real secret in production")
+        return self
 
     # Database — "sqlite:///path" or "postgresql://user:pass@host/db"
     database_url: str = "sqlite:///data/portfolio.db"
